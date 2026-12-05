@@ -107,7 +107,11 @@ function Home() {
             <CreateCardType
                 kind="check"
                 onBack={() => setCheckTypeCreating(false)}
-                onSaved={() => setCheckTypeCreating(false)}
+                onSaved={() => {
+                    setCheckTypeCreating(false);
+                    // Remount create-check theme fetch; server now sends no-store for yakku GETs.
+                    setReloadKey((k) => k + 1);
+                }}
             />
         );
     }
